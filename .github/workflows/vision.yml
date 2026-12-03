@@ -1,0 +1,37 @@
+name: Apple Vision handwriting comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out isolated benchmark only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download publicly licensed handwriting scans
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/recipe-cards"
+          curl --fail --location --retry 2 --max-time 60 \
+            --user-agent 'GildestaOcrBenchmark/1.0 (public handwriting research)' \
+            'https://upload.wikimedia.org/wikipedia/commons/1/16/Apple_cake_recipe_card_-_Michigan_circa_1950.jpg' \
+            --output "$RUNNER_TEMP/recipe-cards/apple-cake.jpg"
+          curl --fail --location --retry 2 --max-time 60 \
+            --user-agent 'GildestaOcrBenchmark/1.0 (public handwriting research)' \
+            'https://upload.wikimedia.org/wikipedia/commons/b/b2/Orange_cake_-_Handwritten_2024-05-21_103943_page_1.jpg' \
+            --output "$RUNNER_TEMP/recipe-cards/orange-cake.jpg"
+      - name: Compile and run local Apple Vision
+        shell: bash
+        run: |
+          set -euo pipefail
+          swiftc vision-handwriting-benchmark.swift -o "$RUNNER_TEMP/vision-benchmark"
+          echo 'VISION_REPORT_BEGIN'
+          "$RUNNER_TEMP/vision-benchmark" \
+            "$RUNNER_TEMP/recipe-cards/apple-cake.jpg" \
+            "$RUNNER_TEMP/recipe-cards/orange-cake.jpg"
+          echo 'VISION_REPORT_END'
