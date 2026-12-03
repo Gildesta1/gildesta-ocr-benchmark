@@ -1,0 +1,23 @@
+{
+  "notice": "Manual transcriptions and image derivatives of the cited SJW recipe cards are CC BY-SA 4.0. These are real handwritten, digitized cards, not rendered handwriting or typed text. They are NOT a representative camera-photo benchmark. No independent second transcription review has been performed.",
+  "author": "SJW; scans uploaded by Wikimedia Commons contributor Jengod",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "samples": [
+    {
+      "id": "apple-cake",
+      "file": "apple-cake.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Apple_cake_recipe_card_-_Michigan_circa_1950.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Apple_cake_recipe_card_-_Michigan_circa_1950.jpg",
+      "referenceStatus": "Full-page text has ambiguous handwriting; do not report an accuracy percentage against an unverified transcription.",
+      "reference": null
+    },
+    {
+      "id": "orange-cake",
+      "file": "orange-cake.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Orange_cake_-_Handwritten_2024-05-21_103943_page_1.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Orange_cake_-_Handwritten_2024-05-21_103943_page_1.jpg",
+      "referenceStatus": "Single manual transcription; case/whitespace normalized only. Punctuation and ditto marks can affect error rates.",
+      "reference": "Orange Cake.\n1 cup white Sugar\n1/2 \" Crisco (some butter)?\n2 Eggs.\n1/2 Cup sour cream\nJuice of one small Calif. orange {Wash Well}\ngrind orange + 1 Cup raisins\n2 cups pastry flour (after sifting)\n1 level teasp. Soda\nSalt. — Vanilla\nBake in Angel food cake tin grease well\nand lightly flour tin {400° for 40 min}"
+    }
+  ]
+}
